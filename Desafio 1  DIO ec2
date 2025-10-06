@@ -1,0 +1,62 @@
+→ EC2 (Elastic Compute Cloud)
+
+São as máquinas virtuais da AWS (tipo um “computador na nuvem”).
+
+A gente escolhe o sistema (Linux, Windows, etc.) e o tamanho (memória, CPU).
+
+Precisa selecionar uma AMI pra criar a instância (é a imagem base do sistema).
+
+Cada EC2 roda dentro de uma VPC (rede virtual da AWS).
+
+Posso conectar via SSH (Linux) ou RDP (Windows).
+
+Quando paro ou deleto a instância, o “computador” desliga e posso perder dados se não tiver salvo em disco separado (EBS).
+
+→ EBS (Elastic Block Store)
+
+É o disco rígido (HD/SSD) das instâncias EC2.
+
+Fica separado da máquina, tipo um pendrive virtual.
+
+Mesmo se eu desligar a EC2, o EBS continua guardando os dados.
+
+Posso conectar e desconectar volumes EBS de diferentes instâncias.
+
+Dá pra escolher tipo SSD (rápido) ou HDD (mais barato).
+Cada EC2 geralmente tem um volume EBS principal (root).
+→ Snapshot (foto do EBS)
+
+É uma cópia de segurança (backup) de um volume EBS.
+
+Fica armazenado no S3 (armazenamento da AWS).
+
+Serve pra restaurar o estado de um disco em outro momento.
+
+Pode ser usado pra criar um novo volume ou até uma nova AMI.
+
+Interessante: os snapshots são incrementais (só salvam o que mudou).
+
+como “tirar uma foto do HD” da máquina.
+→ AMI (Amazon Machine Image)
+
+É uma imagem completa de uma máquina EC2: inclui o sistema + configurações + softwares.
+
+Quando crio uma nova EC2, escolho uma AMI como ponto de partida.
+
+Posso criar minha própria AMI a partir de uma instância existente.
+
+Serve pra padronizar servidores (ex: subir 10 máquinas iguais).
+
+AWS também tem AMIs públicas (Ubuntu, Windows Server, etc.).
+
+AMI usa snapshots de EBS por trás dos panos.
+
+No começo confunde: EC2 é a máquina, AMI é o “molde”, EBS é o disco.
+
+Snapshot é o backup do disco (EBS), não da máquina inteira.
+
+Dá pra “clonar” um servidor criando AMI → depois EC2 nova igual.
+
+AWS tem muitas etapas pra algo simples, mas faz sentido depois.
+
+No Draw.io dá pra representar tudo com bloquinhos
